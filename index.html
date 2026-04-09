@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的待办清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>待办清单</h1>
+      <div class="header-date" id="headerDate"></div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-cards" id="statsCards"></div>
+
+    <!-- 输入区域 -->
+    <div class="input-section">
+      <div class="input-row">
+        <input type="text" id="todoInput" placeholder="添加新的待办事项...">
+      </div>
+      <div class="input-row meta-row">
+        <div class="meta-item">
+          <label>截止日期</label>
+          <input type="date" id="deadlineInput">
+        </div>
+        <div class="meta-item">
+          <label>重要程度</label>
+          <div class="priority-btns">
+            <button class="priority-btn active" data-priority="low">低</button>
+            <button class="priority-btn" data-priority="medium">中</button>
+            <button class="priority-btn" data-priority="high">高</button>
+          </div>
+        </div>
+        <button id="addBtn">+ 添加</button>
+      </div>
+    </div>
+
+    <!-- AI 拆解区域 -->
+    <div class="ai-section">
+      <div class="ai-header">
+        <span>✨ AI 任务拆解</span>
+        <span class="ai-hint">输入一个模糊的大任务，让 AI 帮你拆成小步骤</span>
+      </div>
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" placeholder="例如：准备期末考试、做一个个人网站...">
+        <button id="aiBtn">拆解</button>
+      </div>
+      <div id="aiResult" class="ai-result hidden"></div>
+    </div>
+
+    <!-- 待办列表 -->
+    <ul id="todoList"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
